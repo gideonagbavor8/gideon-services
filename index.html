@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gideon Komla | Academic Writing & Web Development</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #004643;
+      color: #F0EDE5;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid rgba(240, 237, 229, 0.15);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #F0EDE5;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #25D366;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(240, 237, 229, 0.1);
+      color: #F0EDE5;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #F0EDE5;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #25D366;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(240, 237, 229, 0.75);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: #25D366;
+      color: #004643;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #F0EDE5;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: 1px solid rgba(240, 237, 229, 0.4);
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #F0EDE5;
+    }
+
+    /* STATS */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid rgba(240, 237, 229, 0.1);
+      border-bottom: 1px solid rgba(240, 237, 229, 0.1);
+      margin: 2rem 0;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #25D366;
+    }
+
+    .stat-item p {
+      font-size: 0.85rem;
+      color: rgba(240, 237, 229, 0.6);
+      margin-top: 0.3rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* SERVICES */
+    .services {
+      padding: 4rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #F0EDE5;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: rgba(240, 237, 229, 0.6);
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background-color: #003330;
+      border: 1px solid rgba(240, 237, 229, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(240, 237, 229, 0.3);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #F0EDE5;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: rgba(240, 237, 229, 0.65);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-price {
+      font-size: 0.85rem;
+      color: #25D366;
+      font-weight: 600;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .features-list li {
+      font-size: 0.85rem;
+      color: rgba(240, 237, 229, 0.7);
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .features-list li::before {
+      content: "✓";
+      color: #25D366;
+      font-weight: 700;
+    }
+
+    /* ORDER FORM */
+    .order-section {
+      background-color: #003330;
+      padding: 4rem 1.5rem;
+    }
+
+    .order-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      color: rgba(240, 237, 229, 0.8);
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background-color: #004643;
+      border: 1px solid rgba(240, 237, 229, 0.2);
+      border-radius: 8px;
+      color: #F0EDE5;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(240, 237, 229, 0.5);
+    }
+
+    .form-group select option {
+      background-color: #004643;
+      color: #F0EDE5;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background-color: #25D366;
+      color: #004643;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 4rem 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-card {
+      background-color: #003330;
+      border: 1px solid rgba(240, 237, 229, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .stars {
+      color: #F0EDE5;
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .testimonial-card p {
+      font-size: 0.9rem;
+      color: rgba(240, 237, 229, 0.75);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #F0EDE5;
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: rgba(240, 237, 229, 0.5);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid rgba(240, 237, 229, 0.1);
+      color: rgba(240, 237, 229, 0.5);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #25D366;
+      text-decoration: none;
+    }
+
+    /* WHATSAPP FLOAT */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background-color: #25D366;
+      color: #004643;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: transform 0.2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .stats {
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Gideon<span>.</span></div>
+    <a href="https://wa.me/233554547692?text=Hello+Gideon+I+want+to+know+more+about+your+services"
+       target="_blank" class="btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">
+      Chat on WhatsApp
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Academic Writing & Web Development</div>
+    <h1>Get Your Project Done <span>Right.</span></h1>
+    <p>Professional academic research writing and modern website development services. Quality work, delivered on time, handled with complete confidentiality.</p>
+    <div class="hero-buttons">
+      <a href="#order" class="btn-primary">Get Started Today</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <h3>50+</h3>
+      <p>Projects Completed</p>
+    </div>
+    <div class="stat-item">
+      <h3>100%</h3>
+      <p>Confidential</p>
+    </div>
+    <div class="stat-item">
+      <h3>GHS 800</h3>
+      <p>Starting Price</p>
+    </div>
+    <div class="stat-item">
+      <h3>5 ⭐</h3>
+      <p>Client Rating</p>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <h2 class="section-title">What I Offer</h2>
+    <p class="section-subtitle">Two professional services. One trusted person.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3>Academic Project Writing</h3>
+        <p>Full research project writing for College of Education, University and Polytechnic students. All chapters covered from start to finish.</p>
+        <ul class="features-list">
+          <li>All 5 chapters written</li>
+          <li>Proper APA citations</li>
+          <li>Current references 2018 to 2024</li>
+          <li>Supervisor corrections fixed</li>
+          <li>Formatted and ready to submit</li>
+        </ul>
+        <div class="service-price">Starting from GHS 800</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Website Development</h3>
+        <p>Professional custom websites for businesses, schools, churches and individuals. Built with modern technologies and mobile friendly.</p>
+        <ul class="features-list">
+          <li>Custom modern design</li>
+          <li>Mobile friendly</li>
+          <li>WhatsApp integration</li>
+          <li>Fast loading speed</li>
+          <li>Delivered in 7 days</li>
+        </ul>
+        <div class="service-price">Starting from GHS 500</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI Powered Solutions</h3>
+        <p>Custom AI tools and integrations for businesses and educational institutions. Built specifically for the Ghanaian market.</p>
+        <ul class="features-list">
+          <li>AI lesson plan generators</li>
+          <li>Custom chatbots</li>
+          <li>AI powered web apps</li>
+          <li>School management tools</li>
+          <li>EdTech solutions</li>
+        </ul>
+        <div class="service-price">Starting from GHS 1,500</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section class="order-section" id="order">
+    <div class="order-container">
+      <h2 class="section-title">Get Started</h2>
+      <p class="section-subtitle" style="margin-bottom: 2rem;">Fill in the form below and I will reach out to you on WhatsApp within 24 hours.</p>
+
+      <div class="form-group">
+        <label>Your Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" />
+      </div>
+
+      <div class="form-group">
+        <label>Your WhatsApp Number</label>
+        <input type="tel" id="phone" placeholder="e.g. 0554547692" />
+      </div>
+
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select id="service">
+          <option value="">Select a service</option>
+          <option value="Academic Project Writing">Academic Project Writing</option>
+          <option value="Website Development">Website Development</option>
+          <option value="AI Powered Solution">AI Powered Solution</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Brief Description</label>
+        <textarea id="description" placeholder="Tell me a little about what you need..."></textarea>
+      </div>
+
+      <button class="submit-btn" onclick="sendToWhatsApp()">
+        📲 Send Message on WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <h2 class="section-title">What Clients Say</h2>
+    <p class="section-subtitle">Real feedback from real clients</p>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"My supervisor kept returning my project with corrections. Gideon fixed everything in less than a week. I am now waiting for my results. Highly recommended!"</p>
+        <div class="testimonial-author">Abena K.</div>
+        <div class="testimonial-role">College of Education Student</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"He built a professional website for my hotel in just 7 days. The design is beautiful and my customers can now find us easily online. Very impressed!"</p>
+        <div class="testimonial-author">Mr. Mensah</div>
+        <div class="testimonial-role">Hotel Owner, Ho</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p>"The AI lesson plan tool he built for our school saves our teachers so much time. It generates complete lesson plans in seconds. Amazing work!"</p>
+        <div class="testimonial-author">Madam Esi</div>
+        <div class="testimonial-role">Headmistress, Volta Region</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built by <a href="https://wa.me/233554547692" target="_blank">Gideon Komla</a> — Academic Writer and Web Developer</p>
+    <p style="margin-top: 0.5rem;">📞 <a href="https://wa.me/233554547692" target="_blank">0554547692</a> &nbsp;|&nbsp; Ho, Volta Region, Ghana 🇬🇭</p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT BUTTON -->
+  <a href="https://wa.me/233554547692?text=Hello+Gideon+I+am+interested+in+your+services"
+     class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    💬
+  </a>
+
+  <!-- WHATSAPP AUTOMATION SCRIPT -->
+  <script>
+    function sendToWhatsApp() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const description = document.getElementById('description').value.trim();
+
+      if (!name || !phone || !service || !description) {
+        alert('Please fill in all fields before submitting.');
+        return;
+      }
+
+      const message = `Hello Gideon! 👋%0A%0AMy name is *${name}*%0AMy WhatsApp number is: *${phone}*%0AService needed: *${service}*%0A%0ADescription:%0A${description}%0A%0APlease get back to me. Thank you!`;
+
+      window.open(`https://wa.me/233554547692?text=${message}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
